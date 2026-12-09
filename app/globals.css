@@ -51,75 +51,129 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #0E3183;
+  /* 1. Primitive Tokens (基础原始色板与尺度，业务可直接覆写) */
+  --token-canvas: #F1F2EE;
+  --token-surface: #FFFFFF;
+  --token-surface-subtle: #F7F8F5;
+  --token-ink: #141414;
+  --token-ink-muted: #57534E;
+  --token-orange-50: #FFF3EC;
+  --token-orange-100: #FFE4D4;
+  --token-orange-500: #EA5B18;
+  --token-orange-600: #D44D0F;
+  --token-orange-700: #B83F0A;
+  --token-orange-800: #9A3412;
+  --token-orange-900: #7C2D12;
+  --token-border: #E2E3DD;
+  --token-border-strong: #C9CBC3;
+  --token-danger: #DC2626;
+
+  /* 2. Semantic Tokens (语义令牌) */
+  --background: var(--token-canvas);
+  --foreground: var(--token-ink);
+  --card: var(--token-surface);
+  --card-foreground: var(--token-ink);
+  --popover: var(--token-surface);
+  --popover-foreground: var(--token-ink);
+  --primary: var(--token-orange-500);
+  --primary-hover: var(--token-orange-600);
+  --primary-active: var(--token-orange-700);
   --primary-foreground: #FFFFFF;
-  --brand-orange: #EA5B18;
-  --icon: #EA5B18;
-  --secondary: #FFF2EB;
-  --secondary-foreground: #EA5B18;
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: #FFF2EB;
-  --accent-foreground: #EA5B18;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: #0E3183;
-  --chart-1: #EA5B18;
-  --chart-2: #0E3183;
+  --brand-orange: var(--token-orange-500);
+  --icon: var(--token-orange-500);
+  --secondary: var(--token-surface);
+  --secondary-foreground: var(--token-ink);
+  --muted: #E6E7E2;
+  --muted-foreground: var(--token-ink-muted);
+  --accent: var(--token-orange-50);
+  --accent-foreground: var(--token-orange-500);
+  --destructive: var(--token-danger);
+  --border: var(--token-border);
+  --input: var(--token-border);
+  --ring: var(--token-orange-500);
+  --chart-1: var(--token-orange-500);
+  --chart-2: var(--token-ink);
   --chart-3: #F97316;
-  --chart-4: #1E40AF;
+  --chart-4: var(--token-ink-muted);
   --chart-5: #FB923C;
   --radius: 0.5rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: #0E3183;
+  --sidebar: var(--token-surface);
+  --sidebar-foreground: var(--token-ink);
+  --sidebar-primary: var(--token-orange-500);
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #FFF2EB;
-  --sidebar-accent-foreground: #EA5B18;
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: #EA5B18;
+  --sidebar-accent: var(--token-orange-50);
+  --sidebar-accent-foreground: var(--token-orange-500);
+  --sidebar-border: var(--token-border);
+  --sidebar-ring: var(--token-orange-500);
+
+  /* 3. Elevation, Motion & Component Override Tokens (阴影、动效与业务覆写预留) */
+  --shadow-xs: 0 1px 2px rgba(20, 20, 20, 0.05);
+  --shadow-sm: 0 2px 6px -1px rgba(20, 20, 20, 0.07), 0 1px 2px -1px rgba(20, 20, 20, 0.04);
+  --shadow-md: 0 10px 24px -6px rgba(20, 20, 20, 0.1), 0 3px 8px -2px rgba(20, 20, 20, 0.05);
+  --shadow-primary: 0 2px 6px -1px rgba(234, 91, 24, 0.28), 0 1px 2px rgba(234, 91, 24, 0.16);
+  --shadow-primary-hover: 0 6px 14px -2px rgba(234, 91, 24, 0.34), 0 2px 4px rgba(234, 91, 24, 0.2);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --duration-slow: 320ms;
+
+  /* 业务侧可覆写的组件级 CSS 变量 (遵循外大内小层叠圆角原则: 外16px 内8px) */
+  --btn-radius: var(--radius);
+  --btn-shadow: var(--shadow-primary);
+  --card-radius: calc(var(--radius) * 2);
+  --inner-radius: var(--radius);
+  --card-shadow: var(--shadow-xs);
+  --card-gradient: linear-gradient(135deg, #FFFFFF 0%, #FFFFFF 64%, #FFF6F0 100%);
+  --dialog-radius: 1.25rem;
+  --dialog-shadow: var(--shadow-md);
+  --input-radius: var(--radius);
+  --input-height: 2.125rem;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: #0E3183;
+  --token-canvas: #141414;
+  --token-surface: #1E1E1E;
+  --token-surface-subtle: #242424;
+  --token-ink: #FFFFFF;
+  --token-ink-muted: #A3A3A3;
+  --token-border: rgba(255, 255, 255, 0.12);
+  --token-border-strong: rgba(255, 255, 255, 0.22);
+
+  --background: var(--token-canvas);
+  --foreground: var(--token-ink);
+  --card: var(--token-surface);
+  --card-foreground: var(--token-ink);
+  --popover: var(--token-surface);
+  --popover-foreground: var(--token-ink);
+  --primary: #EA5B18;
+  --primary-hover: #F26B2B;
+  --primary-active: #D44D0F;
   --primary-foreground: #FFFFFF;
   --brand-orange: #EA5B18;
   --icon: #EA5B18;
-  --secondary: rgba(234, 91, 24, 0.16);
-  --secondary-foreground: #EA5B18;
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --secondary: #FFFFFF;
+  --secondary-foreground: #141414;
+  --muted: #262626;
+  --muted-foreground: var(--token-ink-muted);
   --accent: rgba(234, 91, 24, 0.16);
   --accent-foreground: #EA5B18;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: #0E3183;
+  --border: var(--token-border);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: #EA5B18;
   --chart-1: #EA5B18;
-  --chart-2: #0E3183;
+  --chart-2: #FFFFFF;
   --chart-3: #F97316;
-  --chart-4: #1E40AF;
+  --chart-4: #A3A3A3;
   --chart-5: #FB923C;
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: #0E3183;
+  --sidebar: var(--token-surface);
+  --sidebar-foreground: var(--token-ink);
+  --sidebar-primary: #EA5B18;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: rgba(234, 91, 24, 0.16);
   --sidebar-accent-foreground: #EA5B18;
-  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-border: var(--token-border);
   --sidebar-ring: #EA5B18;
 }
 
@@ -129,11 +183,13 @@
   }
   body {
     @apply bg-background text-foreground;
+    caret-color: var(--primary);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   html {
     @apply font-sans;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
   ::selection {
     background-color: rgba(234, 91, 24, 0.18);

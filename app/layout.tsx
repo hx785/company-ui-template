@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "企业定制 UI 组件库",
-  description: "基于 shadcn/ui 定制的企业级组件库模板（主色 #0E3183）",
+  description: "基于 shadcn/ui 定制的企业级组件库模板（白橙黑配色 · 主色 #EA5B18）",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

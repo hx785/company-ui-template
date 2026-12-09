@@ -4,14 +4,25 @@ import { cn } from "cn"
 function Card({
   className,
   size = "default",
+  variant = "default",
   ...props
-}: React.ComponentProps<"div"> & { size?: "default" | "sm" }) {
+}: React.ComponentProps<"div"> & {
+  size?: "default" | "sm"
+  variant?: "default" | "tinted" | "notched"
+}) {
   return (
     <div
       data-slot="card"
       data-size={size}
+      data-variant={variant}
       className={cn(
-        "group/card flex flex-col gap-(--card-spacing) overflow-hidden rounded-xl bg-card py-(--card-spacing) text-sm text-card-foreground shadow-[0_1px_3px_rgba(0,0,0,0.03),0_1px_2px_rgba(0,0,0,0.02)] ring-1 ring-foreground/8 transition-[box-shadow,ring-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl",
+        "group/card relative flex flex-col gap-(--card-spacing) overflow-hidden rounded-(--card-radius) py-(--card-spacing) text-sm transition-[box-shadow,border-color,transform] duration-(--duration-normal) ease-(--ease-out-expo) [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-(--inner-radius) *:[img:last-child]:rounded-b-(--inner-radius)",
+        variant === "default" &&
+          "border border-white bg-card [background-image:var(--card-gradient)] text-card-foreground shadow-(--card-shadow) ring-1 ring-border/75 dark:border-border dark:bg-card dark:[background-image:none]",
+        variant === "tinted" &&
+          "border border-(--token-orange-100) bg-accent text-(--token-orange-900) shadow-none **:data-[slot=card-description]:text-(--token-orange-800)",
+        variant === "notched" &&
+          "rounded-tr-[28px] border border-white bg-card [background-image:var(--card-gradient)] text-card-foreground shadow-(--card-shadow) ring-1 ring-border/75 dark:border-border dark:bg-card dark:[background-image:none]",
         className
       )}
       {...props}
@@ -83,7 +94,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-footer"
       className={cn(
-        "flex items-center rounded-b-xl border-t bg-muted/50 p-(--card-spacing)",
+        "flex items-center border-t border-border/60 px-(--card-spacing) py-3",
         className
       )}
       {...props}

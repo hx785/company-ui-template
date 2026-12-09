@@ -1,0 +1,130 @@
+@keyframes particle-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.particle-loading {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: max(18px, env(safe-area-inset-top)) 20px
+    max(20px, env(safe-area-inset-bottom));
+  border-radius: 16px;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      circle at 50% 44%,
+      rgba(234, 91, 24, 0.14),
+      transparent 40%
+    ),
+    linear-gradient(145deg, #090a0c, #020304 68%, #000000);
+  overflow: hidden;
+  pointer-events: auto;
+}
+
+.particle-loading--overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  min-height: 0;
+  border-radius: 0;
+}
+
+.particle-loading__stage {
+  position: relative;
+  width: min(100%, 700px);
+  flex: 1 1 auto;
+  min-height: 180px;
+  max-height: 440px;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.particle-loading__canvas,
+.particle-loading__fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.particle-loading__fallback {
+  width: min(46%, 220px);
+  height: auto;
+  margin: auto;
+  opacity: 0.9;
+  filter: grayscale(1) brightness(4);
+}
+
+.particle-loading__status {
+  width: min(100%, 420px);
+  flex: none;
+  margin-top: -6px;
+}
+
+.particle-loading__progress-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.particle-loading__progress-row strong {
+  color: rgba(255, 255, 255, 0.96);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.particle-loading__meter {
+  width: 100%;
+  height: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.particle-loading__meter span {
+  display: block;
+  min-width: 1px;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ea5b18, #ff9d6e);
+  box-shadow: 0 0 12px rgba(234, 91, 24, 0.6);
+  transition: width 0.45s ease;
+}
+
+.particle-loading__tip {
+  min-height: 1.5em;
+  margin: 12px 0 0;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: center;
+  animation: particle-tip-in 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-loading__meter span,
+  .particle-loading__tip {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,124 @@
+@keyframes border-beam-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes border-beam-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes border-beam-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+.border-beam-card {
+  position: relative;
+  border-radius: 22px;
+  background: radial-gradient(120% 80% at 50% 0%, #18181b, #0c0c0e 70%);
+  color: #f2f2f3;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 24px 48px -20px rgb(0 0 0 / 0.75);
+}
+
+.border-beam__halo,
+.border-beam__clip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.border-beam__halo {
+  filter: blur(22px);
+  opacity: 0.35;
+}
+
+.border-beam__clip {
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.border-beam__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.border-beam__svg path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.border-beam__svg--bloom {
+  filter: blur(16px);
+}
+
+.border-beam__svg--glow {
+  filter: blur(3px);
+}
+
+.border-beam-demo__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 8px rgb(167 139 250 / 0.8);
+  transition:
+    background-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.border-beam-card[data-run="running"] .border-beam-demo__dot {
+  animation: border-beam-pulse 1.1s ease-in-out infinite;
+}
+
+.border-beam-card[data-run="done"] .border-beam-demo__dot {
+  background: #4ade80;
+  box-shadow: 0 0 8px rgb(74 222 128 / 0.6);
+}
+
+.border-beam-card[data-run="stopped"] .border-beam-demo__dot {
+  background: #5d5d64;
+  box-shadow: none;
+}
+
+.border-beam-demo__sk {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  height: 7px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #1f1f23 30%, #34343b 50%, #1f1f23 70%) 0 0 /
+    200% 100%;
+  animation: border-beam-shimmer 1.6s linear infinite;
+  transition: opacity 180ms ease;
+}
+
+.border-beam-demo__caret {
+  display: inline-block;
+  width: 2px;
+  height: 14px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  border-radius: 1px;
+  background: #c4b5fd;
+  animation: border-beam-caret 0.9s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .border-beam-demo__sk,
+  .border-beam-demo__caret,
+  .border-beam-card[data-run="running"] .border-beam-demo__dot {
+    animation: none;
+  }
+}

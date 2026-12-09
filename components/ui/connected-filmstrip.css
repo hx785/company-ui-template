@@ -1,0 +1,156 @@
+.cf-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0a;
+  outline: none;
+  font-family: -apple-system, "SF Pro Text", "PingFang SC", "Segoe UI", sans-serif;
+}
+
+.cf-stage--lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+
+.cf-stage--inline {
+  border-radius: 16px;
+}
+
+.cf-frame {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path, transform;
+}
+
+.cf-strip {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.cf-slide {
+  position: absolute;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.cf-close,
+.cf-expand,
+.cf-prev,
+.cf-next {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255 255 255 / 0.08);
+  color: rgba(255 255 255 / 0.85);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 150ms ease-out,
+    opacity 200ms ease-out;
+}
+
+.cf-stage--lightbox .cf-close,
+.cf-stage--lightbox .cf-prev,
+.cf-stage--lightbox .cf-next {
+  width: 44px;
+  height: 44px;
+}
+
+.cf-close {
+  top: 16px;
+  left: 16px;
+}
+
+.cf-expand {
+  top: 16px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+}
+
+.cf-prev {
+  left: 16px;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+.cf-next {
+  right: 16px;
+  top: 50%;
+  transform: translate(0, -50%);
+}
+
+.cf-stage--lightbox .cf-close {
+  top: 20px;
+  left: 20px;
+}
+
+.cf-stage--lightbox .cf-prev {
+  left: 20px;
+}
+
+.cf-stage--lightbox .cf-next {
+  right: 20px;
+}
+
+.cf-prev:disabled,
+.cf-next:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cf-close:hover,
+  .cf-expand:hover,
+  .cf-prev:hover:enabled,
+  .cf-next:hover:enabled {
+    background: rgba(255 255 255 / 0.18);
+  }
+}
+
+.cf-close:focus-visible,
+.cf-expand:focus-visible,
+.cf-prev:focus-visible,
+.cf-next:focus-visible {
+  outline: 2px solid rgba(255 255 255 / 0.6);
+  outline-offset: 2px;
+}
+
+.cf-counter {
+  position: absolute;
+  z-index: 2;
+  bottom: 14px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  margin: 0;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: rgba(255 255 255 / 0.55);
+  pointer-events: none;
+}
+
+.cf-stage--lightbox .cf-counter {
+  bottom: 18px;
+  font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-close,
+  .cf-expand,
+  .cf-prev,
+  .cf-next {
+    transition: none;
+  }
+}

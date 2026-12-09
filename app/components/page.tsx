@@ -9,6 +9,7 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  Eye,
   Layers,
   Search,
   Sparkles,
@@ -105,6 +106,7 @@ import {
   TraceLine,
   TraceTitle,
 } from "@/components/ui/trace"
+import { ComponentPreview } from "@/components/component-previews"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 type ComponentCategory =
@@ -202,6 +204,13 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     category: "基础与布局",
     description: "双态按下切换按钮及按钮组（另含 toggle-group.tsx）",
     exports: "Toggle, ToggleGroup, ToggleGroupItem",
+  },
+  {
+    name: "PulseHeart",
+    file: "pulse-heart",
+    category: "基础与布局",
+    description: "带心跳弹性缩放与数字滚动动画的胶囊点赞按钮",
+    exports: "PulseHeart",
   },
 
   // 2. 表单与输入 (14)
@@ -327,6 +336,34 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     exports: "NavigationMenu, NavigationMenuList, NavigationMenuItem...",
   },
   {
+    name: "CardNav",
+    file: "card-nav",
+    category: "导航与菜单",
+    description: "带弹簧展开动效的磨砂卡片式导航栏",
+    exports: "CardNav",
+  },
+  {
+    name: "PillNav",
+    file: "pill-nav",
+    category: "导航与菜单",
+    description: "带可旋转品牌图标与胶囊填充动效的导航按钮组",
+    exports: "PillNav",
+  },
+  {
+    name: "Dock",
+    file: "dock",
+    category: "导航与菜单",
+    description: "macOS 风格弹性放大底部/侧边程序坞，支持角标与右键气泡菜单",
+    exports: "Dock",
+  },
+  {
+    name: "Stepper",
+    file: "stepper",
+    category: "导航与菜单",
+    description: "带弹簧滑块指示器与步骤切换动画的多步引导器",
+    exports: "Stepper, Step",
+  },
+  {
     name: "Menubar",
     file: "menubar",
     category: "导航与菜单",
@@ -441,6 +478,13 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     exports: "Spinner",
   },
   {
+    name: "ParticleLoading",
+    file: "particle-loading",
+    category: "弹窗与反馈",
+    description: "基于 WebGL 的公司 Logo 粒子聚合、3D 呼吸与指针涟漪加载动效",
+    exports: "ParticleLoading, NjLogoParticleRenderer",
+  },
+  {
     name: "Skeleton",
     file: "skeleton",
     category: "弹窗与反馈",
@@ -483,6 +527,27 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     category: "数据展示",
     description: "支持触摸滑动的轮播图与卡片滑块",
     exports: "Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext",
+  },
+  {
+    name: "MotionCarousel",
+    file: "motion-carousel",
+    category: "数据展示",
+    description: "弹簧惯性拖拽 3D 轮播卡片（支持 tilt / cube / scale / fade / slide 转场）",
+    exports: "MotionCarousel",
+  },
+  {
+    name: "ConnectedFilmstrip",
+    file: "connected-filmstrip",
+    category: "数据展示",
+    description: "黑底连贯胶片图片预览器，横竖图完整居中、零缝隙同轨滑动与视口裁剪切换",
+    exports: "ConnectedFilmstrip",
+  },
+  {
+    name: "PriceTicker",
+    file: "price-ticker",
+    category: "数据展示",
+    description: "里程表式滚动价格卡片，支持长按加减席位、月付/年付切换与数位/千分位弹性开合",
+    exports: "PriceTicker, OdometerNumber",
   },
   {
     name: "Chart",
@@ -564,6 +629,13 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     exports: "Trace, TraceLine, TraceIcon, TraceTitle, TraceDescription, TraceCollapsible",
   },
   {
+    name: "BorderBeam",
+    file: "border-beam",
+    category: "AI 与对话",
+    description: "AI 生成中沿卡片边缘游走的边框光束（完成合圈脉冲、停止直接熄灭）",
+    exports: "BorderBeam, BorderBeamDemo",
+  },
+  {
     name: "Marker",
     file: "marker",
     category: "AI 与对话",
@@ -598,6 +670,246 @@ export default function ComponentsGalleryPage() {
   const [sliderValue, setSliderValue] = React.useState<number[]>([68])
   const [progressValue, setProgressValue] = React.useState(72)
   const [checkedDemo, setCheckedDemo] = React.useState(true)
+  const [previewItem, setPreviewItem] = React.useState<ComponentMeta | null>(null)
+  const [previewOpen, setPreviewOpen] = React.useState(false)
+
+  function renderComponentPreview(item: ComponentMeta) {
+    switch (item.file) {
+      case "button":
+        return (
+          <div className="flex flex-wrap items-center gap-3">
+            <Button>主按钮 (橙)</Button>
+            <Button variant="secondary">次要按钮 (白)</Button>
+            <Button variant="outline">线框按钮</Button>
+            <Button variant="ghost">幽灵按钮</Button>
+          </div>
+        )
+      case "badge":
+        return (
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge>橙色主标签</Badge>
+            <Badge variant="secondary">白色次标签</Badge>
+            <Badge variant="outline">线框标签</Badge>
+          </div>
+        )
+      case "card":
+        return (
+          <Card className="w-full max-w-sm">
+            <CardHeader>
+              <CardTitle>卡片标题</CardTitle>
+              <CardDescription>白橙黑风格的通用容器卡片</CardDescription>
+            </CardHeader>
+            <CardContent className="text-sm text-muted-foreground">
+              这里可以放置表单、图文或数据内容。
+            </CardContent>
+            <CardFooter className="justify-end gap-2">
+              <Button variant="secondary" size="sm">取消</Button>
+              <Button size="sm">确认</Button>
+            </CardFooter>
+          </Card>
+        )
+      case "input":
+        return (
+          <div className="flex w-full max-w-sm flex-col gap-2">
+            <Label htmlFor="preview-input">企业邮箱</Label>
+            <Input id="preview-input" placeholder="name@company.com" />
+          </div>
+        )
+      case "textarea":
+        return (
+          <div className="flex w-full max-w-sm flex-col gap-2">
+            <Label htmlFor="preview-textarea">需求备注</Label>
+            <Textarea id="preview-textarea" placeholder="请输入多行文本..." />
+          </div>
+        )
+      case "checkbox":
+        return (
+          <div className="flex items-center gap-2">
+            <Checkbox id="preview-cb" defaultChecked />
+            <Label htmlFor="preview-cb">同意企业使用规范</Label>
+          </div>
+        )
+      case "switch":
+        return (
+          <div className="flex items-center gap-3">
+            <Switch defaultChecked />
+            <span className="text-sm">开启自动通知</span>
+          </div>
+        )
+      case "slider":
+        return (
+          <div className="flex w-full max-w-sm flex-col gap-2">
+            <span className="text-xs text-muted-foreground">拖动滑块调整数值</span>
+            <Slider defaultValue={[65]} max={100} />
+          </div>
+        )
+      case "progress":
+        return (
+          <div className="flex w-full max-w-sm flex-col gap-2">
+            <span className="text-xs text-muted-foreground">当前进度 72%</span>
+            <Progress value={72} />
+          </div>
+        )
+      case "select":
+        return (
+          <Select defaultValue="opt1">
+            <SelectTrigger className="w-48">
+              <SelectValue placeholder="请选择选项" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="opt1">默认推荐</SelectItem>
+                <SelectItem value="opt2">按时间排序</SelectItem>
+                <SelectItem value="opt3">按热度排序</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        )
+      case "tabs":
+        return (
+          <Tabs defaultValue="tab1" className="w-full max-w-sm">
+            <TabsList>
+              <TabsTrigger value="tab1">概览</TabsTrigger>
+              <TabsTrigger value="tab2">配置</TabsTrigger>
+              <TabsTrigger value="tab3">日志</TabsTrigger>
+            </TabsList>
+            <TabsContent value="tab1" className="rounded-lg border bg-card p-3 text-xs">
+              这里是「概览」标签页的实体内容。
+            </TabsContent>
+            <TabsContent value="tab2" className="rounded-lg border bg-card p-3 text-xs">
+              这里是「配置」标签页的实体内容。
+            </TabsContent>
+            <TabsContent value="tab3" className="rounded-lg border bg-card p-3 text-xs">
+              这里是「日志」标签页的实体内容。
+            </TabsContent>
+          </Tabs>
+        )
+      case "accordion":
+        return (
+          <Accordion className="w-full max-w-sm">
+            <AccordionItem value="a1">
+              <AccordionTrigger>点击展开手风琴第 1 项</AccordionTrigger>
+              <AccordionContent>这里是展开后的详细说明内容。</AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="a2">
+              <AccordionTrigger>点击展开手风琴第 2 项</AccordionTrigger>
+              <AccordionContent>支持多条内容平滑折叠与展开。</AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        )
+      case "alert":
+        return (
+          <Alert className="w-full max-w-md">
+            <AlertCircle className="size-4" />
+            <AlertTitle>系统提示</AlertTitle>
+            <AlertDescription>
+              这是一个白橙黑配色的 Alert 提示框组件。
+            </AlertDescription>
+          </Alert>
+        )
+      case "avatar":
+        return (
+          <AvatarGroup>
+            <Avatar>
+              <AvatarFallback>张</AvatarFallback>
+            </Avatar>
+            <Avatar>
+              <AvatarFallback>李</AvatarFallback>
+            </Avatar>
+            <AvatarGroupCount>+5</AvatarGroupCount>
+          </AvatarGroup>
+        )
+      case "table":
+        return (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>项目名称</TableHead>
+                <TableHead>状态</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              <TableRow>
+                <TableCell>企业官网重构</TableCell>
+                <TableCell><Badge>进行中</Badge></TableCell>
+              </TableRow>
+              <TableRow>
+                <TableCell>后台管理系统</TableCell>
+                <TableCell><Badge variant="secondary">已完成</Badge></TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        )
+      case "skeleton":
+        return (
+          <div className="flex w-full max-w-sm items-center gap-3">
+            <Skeleton className="size-10 rounded-full" />
+            <div className="flex flex-1 flex-col gap-2">
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-3 w-1/2" />
+            </div>
+          </div>
+        )
+      case "spinner":
+        return (
+          <div className="flex items-center gap-2 text-sm">
+            <Spinner />
+            <span>正在加载数据...</span>
+          </div>
+        )
+      case "kbd":
+        return (
+          <div className="flex items-center gap-1.5 text-sm">
+            <span>快捷键：</span>
+            <Kbd>Ctrl</Kbd>
+            <span>+</span>
+            <Kbd>K</Kbd>
+          </div>
+        )
+      case "separator":
+        return (
+          <div className="flex w-full max-w-sm flex-col gap-2 text-xs">
+            <span>上方内容区</span>
+            <Separator />
+            <span>下方内容区</span>
+          </div>
+        )
+      case "tooltip":
+        return (
+          <Tooltip>
+            <TooltipTrigger render={<Button variant="secondary">把鼠标悬停在这里</Button>} />
+            <TooltipContent>这是 Tooltip 悬停提示气泡</TooltipContent>
+          </Tooltip>
+        )
+      case "bubble":
+      case "message":
+        return (
+          <Bubble className="w-full max-w-sm">
+            <BubbleContent>你好！我是基于企业组件库构建的 AI 助手。</BubbleContent>
+          </Bubble>
+        )
+      case "trace":
+        return (
+          <Trace className="w-full max-w-sm">
+            <TraceLine>
+              <TraceIcon><Bot className="size-4" /></TraceIcon>
+              <TraceTitle>已完成主题配色检查</TraceTitle>
+              <TraceDescription>白橙黑主题已生效</TraceDescription>
+            </TraceLine>
+          </Trace>
+        )
+      default:
+        return (
+          <div className="flex flex-col items-center gap-2 py-4 text-center">
+            <Badge variant="secondary">{item.category}</Badge>
+            <p className="text-sm font-medium">{item.name}（{item.file}.tsx）</p>
+            <p className="max-w-xs text-xs text-muted-foreground">
+              {item.description}。该组件已在 components/ui/{item.file}.tsx 中就绪，可直接引入使用。
+            </p>
+          </div>
+        )
+    }
+  }
 
   const filteredComponents = React.useMemo(() => {
     return ALL_COMPONENTS.filter((item) => {
@@ -671,9 +983,9 @@ export default function ComponentsGalleryPage() {
               <CardHeader>
                 <div className="flex items-center gap-2">
                   <Badge>开箱即用</Badge>
-                  <Badge variant="secondary">辅助色 & 图标 #EA5B18</Badge>
+                  <Badge variant="secondary">白橙黑配色 · 底色 #F1F2EE</Badge>
                   <span className="text-xs text-muted-foreground">
-                    品牌主色 #0E3183 · 适中圆角 0.5rem
+                    品牌主色 #EA5B18 · 适中圆角 0.5rem
                   </span>
                 </div>
                 <CardTitle className="pt-1 text-2xl font-bold">
@@ -1019,7 +1331,7 @@ export default function ComponentsGalleryPage() {
                         </AccordionItem>
                         <AccordionItem value="item-2">
                           <AccordionTrigger>
-                            如何修改默认的企业品牌色 (#0E3183)？
+                            如何修改默认的企业品牌色 (#EA5B18)？
                           </AccordionTrigger>
                           <AccordionContent>
                             打开 <code className="font-mono">app/globals.css</code>，修改 <code className="font-mono">:root</code> 与 <code className="font-mono">.dark</code> 中的 <code className="font-mono">--primary</code> 和 <code className="font-mono">--ring</code> 变量即可全局生效。
@@ -1271,27 +1583,40 @@ export default function ComponentsGalleryPage() {
                         </div>
                       </CardContent>
 
-                      <CardFooter className="justify-between border-t pt-3">
+                      <CardFooter className="justify-between gap-2 border-t pt-3">
                         <code className="truncate font-mono text-xs text-muted-foreground">
                           @/components/ui/{item.file}
                         </code>
-                        <Button
-                          size="xs"
-                          variant={isCopied ? "default" : "outline"}
-                          onClick={() => handleCopyImport(item)}
-                        >
-                          {isCopied ? (
-                            <>
-                              <Check className="size-3" />
-                              已复制
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="size-3" />
-                              复制引入
-                            </>
-                          )}
-                        </Button>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <Button
+                            size="xs"
+                            variant="secondary"
+                            onClick={() => {
+                              setPreviewItem(item)
+                              setPreviewOpen(true)
+                            }}
+                          >
+                            <Eye className="size-3" />
+                            预览
+                          </Button>
+                          <Button
+                            size="xs"
+                            variant={isCopied ? "default" : "outline"}
+                            onClick={() => handleCopyImport(item)}
+                          >
+                            {isCopied ? (
+                              <>
+                                <Check className="size-3" />
+                                已复制
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="size-3" />
+                                复制引入
+                              </>
+                            )}
+                          </Button>
+                        </div>
                       </CardFooter>
                     </Card>
                   )
@@ -1307,6 +1632,49 @@ export default function ComponentsGalleryPage() {
             <span>文件路径：components/ui/*.tsx · 文档页：/components</span>
           </div>
         </footer>
+
+        {/* 组件实体预览弹窗 */}
+        <Dialog
+          open={previewOpen}
+          onOpenChange={setPreviewOpen}
+        >
+          <DialogContent
+            className="w-[calc(100%-2rem)] max-w-md overflow-visible sm:max-w-md"
+            style={{ maxWidth: "460px" }}
+          >
+            {previewItem && (
+              <>
+                <DialogHeader>
+                  <div className="flex items-center gap-2">
+                    <DialogTitle>{previewItem.name}</DialogTitle>
+                    <Badge variant="secondary">{previewItem.file}.tsx</Badge>
+                  </div>
+                  <DialogDescription>
+                    {previewItem.description}
+                  </DialogDescription>
+                </DialogHeader>
+
+                <div className="flex min-h-44 items-center justify-center overflow-visible rounded-xl border bg-background p-6">
+                  <ComponentPreview file={previewItem.file} />
+                </div>
+
+                <div className="rounded-lg bg-muted/60 px-3 py-2 font-mono text-xs text-muted-foreground">
+                  import &#123; {previewItem.exports.split(",")[0].trim()} &#125; from &quot;@/components/ui/{previewItem.file}&quot;
+                </div>
+
+                <DialogFooter>
+                  <Button
+                    variant="secondary"
+                    onClick={() => handleCopyImport(previewItem)}
+                  >
+                    {copiedFile === previewItem.file ? "已复制引入代码" : "复制引入代码"}
+                  </Button>
+                  <DialogClose render={<Button>关闭</Button>} />
+                </DialogFooter>
+              </>
+            )}
+          </DialogContent>
+        </Dialog>
       </div>
     </TooltipProvider>
   )
