@@ -127,7 +127,7 @@ interface ComponentMeta {
 }
 
 const ALL_COMPONENTS: ComponentMeta[] = [
-  // 1. 基础与布局 (11)
+  // 1. 基础与布局 (12)
   {
     name: "Button",
     file: "button",
@@ -313,7 +313,7 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     exports: "Label",
   },
 
-  // 3. 导航与菜单 (8)
+  // 3. 导航与菜单 (12)
   {
     name: "Tabs",
     file: "tabs",
@@ -399,7 +399,7 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     exports: "Command, CommandDialog, CommandInput, CommandList, CommandItem...",
   },
 
-  // 4. 弹窗与反馈 (13)
+  // 4. 弹窗与反馈 (14)
   {
     name: "Dialog",
     file: "dialog",
@@ -499,7 +499,7 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     exports: "Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent",
   },
 
-  // 5. 数据展示 (9)
+  // 5. 数据展示 (12)
   {
     name: "Table",
     file: "table",
@@ -585,7 +585,7 @@ const ALL_COMPONENTS: ComponentMeta[] = [
     exports: "CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockContent, CodeBlockCopyButton",
   },
 
-  // 6. AI 与对话 (7)
+  // 6. AI 与对话 (8)
   {
     name: "Bubble",
     file: "bubble",
@@ -953,7 +953,7 @@ export default function ComponentsGalleryPage() {
                   <span className="text-base font-semibold tracking-tight">
                     Company UI 组件库画廊
                   </span>
-                  <Badge variant="secondary">63 Components</Badge>
+                  <Badge variant="secondary">{ALL_COMPONENTS.length} Components</Badge>
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Next.js 16 · React 19 · Tailwind v4 · Base UI (base-nova)
@@ -992,7 +992,7 @@ export default function ComponentsGalleryPage() {
                   如何使用本模板与组件库？
                 </CardTitle>
                 <CardDescription className="text-sm leading-relaxed">
-                  本仓库已在 <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">components/ui/</code> 目录下预置了全部 63 个企业级 UI 组件（包含通用表单、数据表格、浮层弹窗以及 AI 智能体对话组件）。开发者无需重复执行安装命令，直接按路径 <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">@/components/ui/*</code> 引入即可构建业务页面。
+                  本仓库已在 <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">components/ui/</code> 目录下预置了全部 {ALL_COMPONENTS.length} 个企业级 UI 组件（包含通用表单、数据表格、浮层弹窗以及 AI 智能体对话组件）。开发者无需重复执行安装命令，直接按路径 <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">@/components/ui/*</code> 引入即可构建业务页面。
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid gap-3 sm:grid-cols-3">
@@ -1209,7 +1209,7 @@ export default function ComponentsGalleryPage() {
                               <CheckCircle2 className="size-4 text-brand-orange" />
                             </TraceIcon>
                             <TraceTitle>
-                              已扫描 components/ui 目录下的 63 个组件模块
+                              已扫描 components/ui 目录下的 {ALL_COMPONENTS.length} 个组件模块
                             </TraceTitle>
                             <TraceDescription>0.4s</TraceDescription>
                           </TraceLine>
@@ -1342,7 +1342,7 @@ export default function ComponentsGalleryPage() {
                             可以修改 components/ui 下的组件源码吗？
                           </AccordionTrigger>
                           <AccordionContent>
-                            完全可以！所有 63 个组件的源码都直接保存在仓库内，非黑盒 npm 包，团队可以根据业务需求自由定制样式或扩展属性。
+                            完全可以！所有 {ALL_COMPONENTS.length} 个组件的源码都直接保存在仓库内，非黑盒 npm 包，团队可以根据业务需求自由定制样式或扩展属性。
                           </AccordionContent>
                         </AccordionItem>
                       </Accordion>
@@ -1366,7 +1366,7 @@ export default function ComponentsGalleryPage() {
                         <CheckCircle2 className="size-4" />
                         <AlertTitle>组件库已就绪</AlertTitle>
                         <AlertDescription>
-                          全部 63 个 UI 组件均已通过 TypeScript 类型校验。
+                          全部 {ALL_COMPONENTS.length} 个 UI 组件均已通过 TypeScript 类型校验。
                         </AlertDescription>
                       </Alert>
 
@@ -1484,12 +1484,12 @@ export default function ComponentsGalleryPage() {
             </Tabs>
           </section>
 
-          {/* 全部 63 个组件完整检索目录 */}
+          {/* 全部内置组件完整检索目录 */}
           <section>
             <div className="mb-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-lg font-semibold tracking-tight">
-                  2. 全部 63 个内置组件检索目录 (Component Directory)
+                  2. 全部 {ALL_COMPONENTS.length} 个内置组件检索目录 (Component Directory)
                 </h2>
                 <p className="text-sm text-muted-foreground">
                   按分类浏览或搜索组件名称，点击卡片右侧按钮即可一键复制{" "}
@@ -1628,7 +1628,7 @@ export default function ComponentsGalleryPage() {
 
         <footer className="mt-16 border-t bg-muted/20">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-xs text-muted-foreground sm:flex-row">
-            <span>Company UI Template · 内置 63 个企业级 React 19 组件</span>
+            <span>Company UI Template · 内置 {ALL_COMPONENTS.length} 个企业级 React 19 组件</span>
             <span>文件路径：components/ui/*.tsx · 文档页：/components</span>
           </div>
         </footer>

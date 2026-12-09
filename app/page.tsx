@@ -196,7 +196,7 @@ const INITIAL_TASKS: ProjectTask[] = [
   {
     id: "t-5",
     code: "PRJ-119",
-    title: "白橙黑企业组件库 63 个组件验收",
+    title: "白橙黑企业组件库 72 个组件验收",
     module: "设计系统",
     owner: "林工",
     status: "已完成",
@@ -210,7 +210,7 @@ const OFFICIAL_NOTICES = [
   {
     id: "n-1",
     title: "YuanQee UI 企业组件库 v4.2 正式上线",
-    summary: "已预置 63 个白橙黑标准组件，支持深浅色模式与业务侧 CSS 变量覆写。",
+    summary: "已预置 72 个白橙黑标准组件，支持深浅色模式与业务侧 CSS 变量覆写。",
     time: "4天前",
   },
   {
@@ -222,7 +222,7 @@ const OFFICIAL_NOTICES = [
   {
     id: "n-3",
     title: "组件画廊交互预览全面升级",
-    summary: "全部 62 个组件均支持弹窗实时交互预览与一键复制 import 引入语句。",
+    summary: "全部 72 个组件均支持弹窗实时交互预览与一键复制 import 引入语句。",
     time: "12天前",
   },
   {
@@ -479,7 +479,7 @@ export default function HomePage() {
               <span>组件库画廊</span>
             </span>
             <Badge variant="secondary" className="text-[11px]">
-              63
+              72
             </Badge>
           </Link>
         </nav>
@@ -627,7 +627,7 @@ export default function HomePage() {
 
               <Link href="/components" className="lg:hidden">
                 <Button variant="secondary" size="sm">
-                  组件库 (63)
+                  组件库 (72)
                 </Button>
               </Link>
 
@@ -1196,7 +1196,7 @@ export default function HomePage() {
               }}
             >
               <Layers className="size-4" />
-              <span>前往组件库画廊 (63 个组件)</span>
+              <span>前往组件库画廊 (72 个组件)</span>
             </CommandItem>
           </CommandGroup>
           <CommandGroup heading="当前任务">
